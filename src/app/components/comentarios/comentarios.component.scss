@@ -1,0 +1,53 @@
+.comentario-item {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e9ecef;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.comentario-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.comentario-conteudo {
+  flex: 1;
+}
+
+.comentario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.comentario-data {
+  font-size: 0.8rem;
+}
+
+.comentario-texto {
+  margin: 0;
+  white-space: pre-wrap; // Mantém as quebras de linha do texto
+}
+
+.btn-ver-mais {
+  background-color: #e2f0d9;
+  color: #5a7d45;
+  font-weight: bold;
+}
+
+.btn-enviar {
+  background-color: #d9e2f3;
+  color: #305496;
+  font-weight: bold;
+  border: none;
+  &:hover {
+    background-color: #b4c7e7;
+  }
+}

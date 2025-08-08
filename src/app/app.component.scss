@@ -1,0 +1,26 @@
+// Variável para a cor principal do cabeçalho
+$primary-blue: #086aaf; // Um tom de azul corporativo, ajuste se necessário
+
+// Estiliza o cabeçalho
+.navbar {
+  background-color: $primary-blue;
+}
+
+// Estiliza a área de conteúdo principal
+main {
+  background-color: #b5c6e0; // Um cinza bem claro para o fundo
+  min-height: calc(100vh - 72px); // Garante que o fundo ocupe a tela toda (subtraindo a altura do header)
+  padding-bottom: 2rem;
+  margin-top: 0 !important;
+}
+
+// ESTILOS NOVOS PARA O NOME EM DUAS LINHAS
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-weight: bold;
+}
+
+
+

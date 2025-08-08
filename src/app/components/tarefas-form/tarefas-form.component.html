@@ -1,0 +1,41 @@
+<div class="modal fade" id="taskFormModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form [formGroup]="tarefaForm" (ngSubmit)="onSubmit()">
+        <div class="modal-header">
+          <h5 class="modal-title">{{ tarefaParaEditar ? 'Editar Tarefa' : 'Nova Tarefa' }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3"><label for="titulo" class="form-label">Nome da Tarefa</label><input type="text" id="titulo"
+              class="form-control" formControlName="titulo"></div>
+          <div class="row">
+            <div class="col-md-6 mb-3"><label for="dataInicio" class="form-label">Início</label><input type="date"
+                id="dataInicio" class="form-control" formControlName="dataInicio"></div>
+            <div class="col-md-6 mb-3"><label for="dataConclusao" class="form-label">Conclusão</label><input type="date"
+                id="dataConclusao" class="form-control" formControlName="dataConclusao"></div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3"><label for="custoEstimado" class="form-label">Custo Estimado (R$)</label><input
+                type="number" id="custoEstimado" class="form-control" formControlName="custoEstimado" step="0.01"></div>
+            <div class="col-md-6 mb-3"><label for="status" class="form-label">Status da Tarefa</label><select
+                id="status" class="form-select" formControlName="status">
+                <option value="Concluído">Concluído</option>
+                <option value="Pendente">Pendente</option>
+                <option value="Em andamento">Em andamento</option>
+              </select></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Voltar</button>
+
+            <button type="button" class="btn btn-danger ms-2" *ngIf="tarefaParaEditar" (click)="onDelete()">
+              Excluir
+            </button>
+
+            <button type="submit" class="btn btn-primary ms-2" [disabled]="tarefaForm.invalid">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

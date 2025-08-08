@@ -1,0 +1,21 @@
+{
+  "tarefas": [],
+  "comentarios": [
+    {
+      "id": "3942",
+      "tarefaId": null,
+      "texto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "nomeUsuario": "Fulana de Tal",
+      "urlFotoUsuario": "https://i.pravatar.cc/40?u=fuladadetal",
+      "data": "2025-08-07T14:09:51.730Z"
+    },
+    {
+      "id": "67dc",
+      "tarefaId": null,
+      "texto": "teste",
+      "nomeUsuario": "FulanoDeTal",
+      "urlFotoUsuario": "https://i.pravatar.cc/40?u=FulanoDeTal",
+      "data": "2025-08-08T13:42:48.614Z"
+    }
+  ]
+}

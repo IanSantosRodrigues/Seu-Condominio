@@ -1,0 +1,50 @@
+<div class="container pt-5">
+  <div class="d-flex justify-content-end mb-4">
+    <button class="btn btn-primary btn-lg" (click)="openTaskModal()">
+      <i class="fas fa-plus me-2"></i> Cadastrar Tarefa
+    </button>
+  </div>
+
+  <div class="accordion" id="tarefasAccordion">
+
+    <div *ngFor="let tarefa of tarefas" class="accordion-item">
+
+      <h2 class="accordion-header" [id]="'heading' + tarefa.id">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          [attr.data-bs-target]="'#collapse' + tarefa.id">
+          <span class="flex-grow-1">
+            <strong>{{ tarefa.titulo }}</strong>
+          </span>
+          <button class="btn btn-outline-secondary btn-sm btn-edit-header"
+            (click)="openTaskModal(tarefa); $event.stopPropagation()">
+            <i class="fas fa-pencil-alt"></i>
+          </button>
+        </button>
+      </h2>
+      <div [id]="'collapse' + tarefa.id" class="accordion-collapse collapse"
+        [attr.aria-labelledby]="'heading' + tarefa.id" data-bs-parent="#tarefasAccordion">
+        <div class="accordion-body">
+
+          <div class="row mb-3 gy-2">
+            <div class="col-12 col-sm-6 col-lg-3"><strong>Status:</strong> <span class="badge bg-secondary">{{
+                tarefa.status }}</span></div>
+            <div class="col-12 col-sm-6 col-lg-3"><strong>Início:</strong> {{ tarefa.dataInicio | date: 'dd/MM/yyyy' }}
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3"><strong>Conclusão:</strong> {{ tarefa.dataConclusao | date:
+              'dd/MM/yyyy' }}</div>
+            <div class="col-12 col-sm-6 col-lg-3"><strong>Custo:</strong> {{ tarefa.custoEstimado | currency: 'BRL' }}
+            </div>
+          </div>
+
+          <hr>
+          <app-comentarios [tarefaId]="tarefa.id!"></app-comentarios>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<app-tarefas-form [tarefaParaEditar]="selectedTarefa" (save)="handleSave($event)" (delete)="handleDelete()">
+</app-tarefas-form>
